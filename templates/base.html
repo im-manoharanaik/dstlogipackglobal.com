@@ -1,0 +1,25 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}DST LogiPack | Integrated Freight, Packaging & NVOCC Solutions{% endblock %}</title>
+  <meta name="description" content="{% block description %}Integrated freight forwarding, NVOCC, 3PL warehousing, wooden packaging, EPAL pallets and UAE company setup across India, UAE and GCC.{% endblock %}">
+  <meta name="theme-color" content="#071b32">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+<div class="topline"><div class="container topinner"><span>India <i>·</i> UAE <i>·</i> GCC</span><span>ISO 9001:2015 <i>·</i> EPAL Licensed</span><a href="mailto:{{ site_config.email|default:'info@dstlogipack.com' }}">{{ site_config.email|default:'info@dstlogipack.com' }}</a></div></div>
+<header class="header"><div class="container navwrap">
+  <a class="brand" href="{% url 'home' %}"><span class="brandmark">D</span><span><b>DST LogiPack</b><small>SOLUTIONS INDIA PVT. LTD.</small></span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="nav"><a href="{% url 'home' %}">Home</a><a href="{% url 'about' %}">About</a><a href="{% url 'services' %}">Services</a><a href="{% url 'quality' %}">Quality</a><a href="{% url 'locations' %}">Locations</a><a class="nav-cta" href="{% url 'contact' %}">Request a quote <span>↗</span></a></nav>
+</div></header>
+<main>{% if messages %}<div class="container messages">{% for message in messages %}<div class="alert">{{ message }}</div>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
+<footer class="footer"><div class="container footergrid"><div><a class="brand brand-light" href="{% url 'home' %}"><span class="brandmark">D</span><span><b>DST LogiPack</b><small>SOLUTIONS INDIA PVT. LTD.</small></span></a><p>One accountable partner for freight forwarding, packaging, warehousing and NVOCC solutions.</p></div><div><h4>Explore</h4><a href="{% url 'about' %}">About us</a><a href="{% url 'services' %}">Our services</a><a href="{% url 'quality' %}">Quality & compliance</a><a href="{% url 'locations' %}">Our locations</a></div><div><h4>Our services</h4><a href="{% url 'services' %}">Freight forwarding</a><a href="{% url 'services' %}">NVOCC</a><a href="{% url 'services' %}">3PL & warehousing</a><a href="{% url 'services' %}">Packaging & EPAL</a></div><div><h4>Get in touch</h4><p>{{ site_config.india_address|default:"Malad West, Mumbai, Maharashtra" }}</p><p>{{ site_config.uae_address|default:"[Full office address], Ajman, UAE" }}</p><a href="mailto:{{ site_config.email|default:'info@dstlogipack.com' }}">{{ site_config.email|default:"info@dstlogipack.com" }}</a><a href="{% url 'contact' %}">Send an enquiry ↗</a></div></div><div class="container footbottom"><span>© {% now "Y" %} DST LogiPack Solutions India Pvt. Ltd.</span><span>India · UAE · GCC</span><a href="/admin/">Admin login</a></div></footer>
+<a class="whatsapp" href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+<script src="{% static 'js/site.js' %}"></script>{% block extra_js %}{% endblock %}
+</body></html>
